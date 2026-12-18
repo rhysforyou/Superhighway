@@ -8,29 +8,23 @@ var package = Package(
   products: [
     .library(
       name: "Superhighway",
-      targets: ["Superhighway"]
+      targets: ["Superhighway"],
     )
   ],
   dependencies: [
-    .package(url: "https://github.com/apple/swift-http-types.git", from: "1.9.0")
+    .package(url: "https://github.com/apple/swift-http-types.git", from: "1.9.0"),
   ],
   targets: [
     .target(
       name: "Superhighway",
-      dependencies: []
-    ),
-    .target(
-      name: "HTTPTypesSuperhighway",
       dependencies: [
         .product(name: "HTTPTypes", package: "swift-http-types"),
-        .product(name: "HTTPTypesFoundation", package: "swift-http-types"),
-        "Superhighway"
       ]
     ),
     .testTarget(
       name: "SuperhighwayTests",
-      dependencies: ["Superhighway"]
+      dependencies: ["Superhighway"],
     )
   ],
-  swiftLanguageModes: [.v5]
+  swiftLanguageModes: [.v5],
 )
