@@ -1,65 +1,37 @@
 # Superhighway
 
-[![Build & Test Swift Package](https://github.com/rhysforyou/Superhighway/actions/workflows/swift-package.yml/badge.svg?branch=main)](https://github.com/rhysforyou/Superhighway/actions/workflows/swift-package.yml)
-![Swift Package Manager Recommended](https://img.shields.io/badge/SPM-recommended-blue?style=flat-square)
-![Supports macOS, iOS, tvOS, watchOS, and Linux](https://img.shields.io/badge/platform-macOS%20|%20iOS%20|%20tvOS%20|%20watchOS%20|%20Linux-blue?style=flat-square)
-[![Licensed under the Unlicense](https://img.shields.io/github/license/rhysforyou/Superhighway?color=blue&style=flat-square)](LICENSE)
+_🚧 Under Construction 🚧_
 
-[Swift Package Index listing](https://swiftpackageindex.com/rhysforyou/Superhighway) • [Documentation](https://swiftpackageindex.com/rhysforyou/Superhighway/main/documentation/superhighway) • [Compatibility](https://swiftpackageindex.com/rhysforyou/Superhighway/builds)
+This branch represents a total rewrite of Superhighway and a shift in the underlying aims and philosophy of the library. We'll see how far I get with it but the goals are as follows:
 
-Superhighway is a networking library heavily inspired by [tiny-networking](https://github.com/objcio/tiny-networking). It defines an `Endpoint` type which encapsulates the relationship between a `URLRequest` and the `Decodable` entity it represents.
+## Goals
 
-## A Simple Example
+- Move away from extensions on URLSession towards a more generic and extensible network client type
+- Break any direct dependencies on Foundation, the library should be fully cross platform
+- Allow swapping out the underlying transport. URLSession and SwiftNIO backends make sense as a starting point, maybe also include a mock transport that can be easily subbed in for tests?
+- Pluggable middleware - this is something swift-openapi-generator does that I really love, you can compose really complex behaviour by combining simple, testable primitives.
+
+## Potential Ideas
+
+- A big part of building a robust network service is validation and error handling logic, which the current design largely skims over. Would be nice to have some way to e.g. perform status code validation, support decoding multiple prospective response types (maybe branch on status code?), etc.-
+
+## API Sketches
 
 ```swift
-struct Repository: Decodable {
-    let id: Int64
-    let name: String
-}
+let transport: NetworkTransport = URLSessionTransport() // or SwiftNIOTransport()?
+let middlewares: [NetworkMiddleware] = [.logging()]
+let client = NetworkClient(transport: transport, middlewares: [middlewares])
+
+let authenticatedClient = networkClient
+  .addingMiddleware(.bearerAuthorization(myToken))
 
 func getRepository(author: String, name: String) -> Endpoint<Repository> {
   return Endpoint(
-    decoding: Repository.self,
-    method: .get,
+    decoding: Repository.self, // maybe add a `deserializing` overload for swift-serialization?
+    method: .get, 
     url: URL(string: "https://api.github.com/repos/\(author)/\(name)")!
   )
 }
 
-let endpoint = getRepository(author: "rhysforyou", name: "Superhighway")
+let (repository, httpResponse) = try await authenticatedClient.response(for: endpoint)
 ```
-
-This simply gives us the description of an endpoint, to actually load it, we can pass it to a URLSession:
-
-```swift
-do {
-    let (repository, _) = try await URLSession.default.response(for: endpoint)
-    print("Repository: \(repository)")
-} catch {
-    print("Error: \(error)")
-}
-```
-
-If the task is cancelled before it finishes, any networking operations will be halted.
-
-## Installing
-
-The recommended way to use Superhighway is through the Swift Package manager. For Xcode projects, simply add this repository to the project's Swift packages list. For projects using a `Package.swift` file, add the following:
-
-```swift
-// swift-tools-version:5.5
-import PackageDescription
-
-let package = Package(
-    // ...
-    dependencies: [
-        .package(url: "https://github.com/rhysforyou/Superhighway.git", "0.5.0"..<"0.6.0")
-    ],
-    targets: [
-        .target(
-            name: "MyTarget",
-            dependencies: ["Superhighway"])
-    ]
-)
-```
-
-Other package managers such as CocoaPods and Carthage are officially unsupported, but this entire library is encapsulated in a single `Endpoint.swift` file which can be copied into an existing project and used as-is.
