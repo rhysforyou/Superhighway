@@ -4,7 +4,7 @@ import PackageDescription
 
 var package = Package(
   name: "Superhighway",
-  platforms: [.iOS(.v15), .watchOS(.v9), .tvOS(.v15), .macOS(.v12)],
+  platforms: [.iOS(.v18), .watchOS(.v11), .tvOS(.v18), .macOS(.v15)],
   products: [
     .library(
       name: "Superhighway",
@@ -26,5 +26,5 @@ var package = Package(
       dependencies: ["Superhighway"],
     )
   ],
-  swiftLanguageModes: [.v5],
+  swiftLanguageModes: [.v6],
 )
