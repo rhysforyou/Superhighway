@@ -12,13 +12,13 @@ import Superhighway
 final class MockTransport: NetworkTransport {
     struct UnimplementedError: Error {}
 
-    let performRequest: @Sendable (HTTPRequest) async throws -> (Data, HTTPResponse)
+    let performRequest: @Sendable (HTTPRequest, Data?) async throws -> (Data, HTTPResponse)
 
-    init(performRequest: @Sendable @escaping (HTTPRequest) async throws -> (Data, HTTPResponse)) {
+    init(performRequest: @Sendable @escaping (HTTPRequest, Data?) async throws -> (Data, HTTPResponse)) {
         self.performRequest = performRequest
     }
 
-    func perform(request: HTTPRequest) async throws -> (Data, HTTPResponse) {
-        try await performRequest(request)
+    func perform(request: HTTPRequest, body: Data?) async throws -> (Data, HTTPResponse) {
+        try await performRequest(request, body)
     }
 }
