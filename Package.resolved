@@ -1,34 +1,15 @@
 {
-  "object": {
-    "pins": [
-      {
-        "package": "SwiftDocCPlugin",
-        "repositoryURL": "https://github.com/apple/swift-docc-plugin",
-        "state": {
-          "branch": null,
-          "revision": "26ac5758409154cc448d7ab82389c520fa8a8247",
-          "version": "1.3.0"
-        }
-      },
-      {
-        "package": "SymbolKit",
-        "repositoryURL": "https://github.com/apple/swift-docc-symbolkit",
-        "state": {
-          "branch": null,
-          "revision": "b45d1f2ed151d057b54504d653e0da5552844e34",
-          "version": "1.0.0"
-        }
-      },
-      {
-        "package": "http-types",
-        "repositoryURL": "https://github.com/apple/swift-http-types.git",
-        "state": {
-          "branch": null,
-          "revision": "6861b096b0bd0cc339b9c5d34d55c665c7490703",
-          "version": "0.2.0"
-        }
+  "originHash" : "d599e940f3091b2d2d7b1cf1d244cd4ad3373bf93f5998013256967b996a5b31",
+  "pins" : [
+    {
+      "identity" : "swift-http-types",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-http-types.git",
+      "state" : {
+        "revision" : "622ede3abceeb0e842ff67f711a945042e6b911f",
+        "version" : "1.9.0"
       }
-    ]
-  },
-  "version": 1
+    }
+  ],
+  "version" : 3
 }

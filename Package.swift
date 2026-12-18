@@ -1,10 +1,10 @@
-// swift-tools-version:5.5
+// swift-tools-version:6.4
 
 import PackageDescription
 
 var package = Package(
   name: "Superhighway",
-  platforms: [.iOS(.v15), .watchOS(.v8), .tvOS(.v15), .macOS(.v12)],
+  platforms: [.iOS(.v15), .watchOS(.v9), .tvOS(.v15), .macOS(.v12)],
   products: [
     .library(
       name: "Superhighway",
@@ -12,7 +12,7 @@ var package = Package(
     )
   ],
   dependencies: [
-    .package(url: "https://github.com/apple/swift-http-types.git", from: "0.1.0")
+    .package(url: "https://github.com/apple/swift-http-types.git", from: "1.9.0")
   ],
   targets: [
     .target(
@@ -32,12 +32,5 @@ var package = Package(
       dependencies: ["Superhighway"]
     )
   ],
-  swiftLanguageVersions: [.v5]
+  swiftLanguageModes: [.v5]
 )
-
-#if swift(>=5.6)
-// Add the documentation compiler plugin if possible
-package.dependencies.append(
-  .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.2.0")
-)
-#endif
